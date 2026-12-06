@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小岛经济史 · Economic History of an Island</title>
+  <meta name="description" content="From spearfishing to the subprime crisis: macroeconomics explained simply through the evolution of one island. Available in 9 world languages." />
+  <meta property="og:title" content="小岛经济史 · Economic History of an Island" />
+  <meta property="og:description" content="37 illustrated chapters explaining money, banks, inflation, stocks, real estate, globalization, reserve currencies, and financial crises." />
+  <meta property="og:image" content="./assets/img/cover.jpg" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --paper: #ffffff;
+      --card-bg: #fafbfc;
+      --highlight-bg: #f1f8f4;
+      --text: #1c2026;
+      --text-body: #2c313a;
+      --muted: #687382;
+      --border: #e4e8ef;
+      --accent: #07c160;
+      --accent-dark: #06a853;
+      --accent-soft: rgba(7, 193, 96, 0.09);
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      --font-size: 16.5px;
+      --line-height: 1.88;
+    }
+    [data-theme="sepia"] {
+      --bg: #ede6d6;
+      --paper: #faf4e6;
+      --card-bg: #f3ebd7;
+      --highlight-bg: #ece3cc;
+      --text: #2a2219;
+      --text-body: #3b3126;
+      --muted: #786956;
+      --border: #dfd3b9;
+      --accent: #2c8a56;
+      --accent-dark: #237045;
+      --accent-soft: rgba(44, 138, 86, 0.1);
+      --shadow: 0 4px 24px rgba(60, 44, 24, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1318;
+      --paper: #171c23;
+      --card-bg: #1e242d;
+      --highlight-bg: #182720;
+      --text: #eaeff5;
+      --text-body: #cfd6e0;
+      --muted: #8b96a6;
+      --border: #2a323e;
+      --accent: #18cf70;
+      --accent-dark: #14b561;
+      --accent-soft: rgba(24, 207, 112, 0.13);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Hiragino Kaku Gothic ProN", "Apple SD Gothic Neo", "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), #2bb673, #e9c46a);
+      z-index: 1100; transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      text-decoration: none; color: var(--text);
+    }
+    .brand-icon { width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--card-bg);
+      color: var(--text); font-size: 12.5px; padding: 5px 10px; border-radius: 8px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.18s; font-family: inherit; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--accent-soft); border-color: var(--accent);
+      color: var(--accent); font-weight: 600;
+    }
+    .btn-group {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .btn-group .btn { border: none; border-radius: 0; border-right: 1px solid var(--border); padding: 5px 9px; }
+    .btn-group .btn:last-child { border-right: none; }
+
+    /* Language Selector Dropdown in Top-Right */
+    .lang-wrap { position: relative; }
+    .lang-trigger {
+      appearance: none; border: 1px solid var(--accent); background: var(--accent-soft);
+      color: var(--accent); font-size: 13px; font-weight: 600;
+      padding: 5px 11px; border-radius: 9px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+      transition: all 0.18s; white-space: nowrap;
+    }
+    .lang-trigger:hover { background: var(--accent); color: #fff; }
+    .lang-caret { font-size: 10px; opacity: 0.85; }
+    .lang-menu {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 1200;
+      min-width: 176px; background: var(--paper); border: 1px solid var(--border);
+      border-radius: 12px; padding: 6px; box-shadow: 0 12px 34px rgba(15, 23, 42, 0.16);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    .lang-menu.open { display: flex; }
+    .lang-item {
+      appearance: none; border: none; background: transparent; color: var(--text-body);
+      font-family: inherit; font-size: 13.5px; text-align: left;
+      padding: 8px 11px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .lang-item:hover { background: var(--card-bg); color: var(--accent); }
+    .lang-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .lang-code-tag { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lang-item.active .lang-code-tag { color: var(--accent); }
+
+    .mobile-toc-btn { display: none; }
+    .mobile-settings-btn { display: none; }
+    .mobile-pct-badge { display: none; }
+    .mobile-close-toc { display: none; }
+    .diagram-scroll { width: 100%; }
+    .diagram-hint { display: none; }
+
+    /* Mobile Bottom Reader Dock & Appearance Sheet */
+    .mobile-dock { display: none; }
+    .sheet-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 1200; }
+    .sheet-backdrop.open { display: block; }
+    .settings-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1250;
+      background: var(--paper); border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
+      transform: translateY(110%); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 82vh; overflow-y: auto;
+    }
+    .settings-sheet.open { transform: translateY(0); }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--border); margin: 0 auto 14px; }
+    .sheet-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .sheet-row.col { flex-direction: column; align-items: stretch; gap: 10px; }
+    .sheet-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .sheet-label { font-size: 14px; font-weight: 600; color: var(--text); }
+    .sheet-btn-group { display: flex; gap: 8px; flex: 1; justify-content: flex-end; flex-wrap: wrap; }
+    .sheet-btn-group .btn { padding: 8px 13px; font-size: 13px; border-radius: 10px; }
+    .sheet-lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sheet-lang-grid .btn { justify-content: center; padding: 8px 6px; font-size: 12.5px; border-radius: 10px; }
+
+    /* Hero */
+    .hero-wrap { max-width: 1180px; margin: 24px auto 0; padding: 0 20px; }
+    .hero-card {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: var(--shadow); overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 1.15fr; align-items: stretch;
+    }
+    .hero-copy { padding: 40px 42px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); padding: 5px 12px;
+      border-radius: 999px; width: fit-content; margin-bottom: 16px;
+    }
+    .hero-copy h1 { margin: 0 0 12px; font-size: 36px; line-height: 1.2; letter-spacing: -0.02em; color: var(--text); }
+    .hero-subtitle { margin: 0 0 22px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: var(--muted); margin-bottom: 26px; }
+    .hero-stats strong { color: var(--text); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .hero-btn {
+      text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 18px;
+      border-radius: 10px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hero-btn-main {
+      background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(7, 193, 96, 0.28);
+    }
+    .hero-btn-main:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .resume-btn { display: none; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .resume-btn.show { display: inline-flex; }
+
+    .hero-media { position: relative; background: #1a2d34; min-height: 300px; overflow: hidden; }
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      cursor: zoom-in; transition: transform 0.45s ease;
+    }
+    .hero-media:hover img { transform: scale(1.025); }
+    [data-theme="dark"] .hero-media img { filter: brightness(0.92); }
+
+    /* Layout & Sidebar */
+    .layout {
+      max-width: 1180px; margin: 28px auto 72px; padding: 0 20px;
+      display: grid; grid-template-columns: 275px minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .sidebar {
+      position: sticky; top: 70px; background: var(--paper); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 12px; box-shadow: var(--shadow);
+      max-height: calc(100vh - 92px); display: flex; flex-direction: column;
+    }
+    .sidebar-top { padding: 0 6px 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .sidebar-header {
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .toc-search {
+      width: 100%; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text); font-size: 13px; font-family: inherit;
+      outline: none; transition: border-color 0.2s;
+    }
+    .toc-search:focus { border-color: var(--accent); }
+    .toc-scroll { overflow-y: auto; flex: 1; padding-right: 2px; }
+    .toc-scroll::-webkit-scrollbar { width: 5px; }
+    .toc-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .toc-list { list-style: none; margin: 0 0 8px; padding: 0; }
+    .toc-list li.hidden { display: none; }
+    .toc-list li a {
+      display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px;
+      text-decoration: none; color: var(--text-body); font-size: 13px; line-height: 1.42; transition: all 0.14s;
+    }
+    .toc-list li a:hover { background: var(--card-bg); color: var(--accent); }
+    .toc-list li a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .toc-num { font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); min-width: 18px; }
+    .toc-list li a.active .toc-num { color: var(--accent); }
+
+    /* Article Paper */
+    .article-paper {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 40px 54px 56px; max-width: 820px; width: 100%; min-width: 0;
+    }
+    .article-content { font-size: var(--font-size); line-height: var(--line-height); color: var(--text-body); }
+    .article-content p { margin: 0 0 1.22em; text-align: justify; word-break: break-word; hyphens: auto; }
+    .article-content strong { color: var(--text); font-weight: 700; }
+    .bullet-p { padding-left: 16px; position: relative; }
+    .bullet-p::before { content: "•"; color: var(--accent); font-weight: 800; position: absolute; left: 2px; }
+
+    .formula-box {
+      margin: 22px 0 24px; padding: 20px 22px; border-radius: 14px;
+      background: var(--highlight-bg); border: 1.5px solid var(--accent); text-align: center;
+    }
+    .formula-main {
+      font-size: 28px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif; margin-bottom: 6px;
+    }
+    .formula-sub { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    .chapter { margin-top: 46px; padding-top: 6px; scroll-margin-top: 76px; }
+    .chapter:first-child { margin-top: 0; padding-top: 0; }
+    .chapter-title {
+      display: flex; align-items: center; gap: 10px; font-size: 21.5px; line-height: 1.38;
+      color: var(--text); margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px dashed var(--border);
+    }
+    .chapter-idx {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
+    }
+
+    .illust-card {
+      margin: 26px 0 30px; border-radius: 14px; overflow: hidden;
+      background: var(--card-bg); border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06); transition: box-shadow 0.25s ease;
+    }
+    .illust-card:hover { box-shadow: 0 8px 28px rgba(15, 23, 42, 0.11); }
+    .illust-card img {
+      width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+      cursor: zoom-in; transition: transform 0.35s ease, filter 0.25s ease;
+    }
+    .illust-card:hover img { transform: scale(1.015); }
+    .illust-card figcaption {
+      padding: 11px 16px; font-size: 12.8px; color: var(--muted); text-align: center;
+      line-height: 1.55; border-top: 1px solid var(--border);
+    }
+    [data-theme="dark"] .illust-card img { filter: brightness(0.9) contrast(1.03); }
+
+    .diagram-card {
+      margin: 24px 0 30px; padding: 18px 16px 14px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; text-align: center;
+    }
+    .diagram-card svg { width: 100%; height: auto; display: block; max-width: 680px; margin: 0 auto; }
+    .diagram-card figcaption { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    .outro-box {
+      margin-top: 52px; padding: 28px 28px 12px;
+      background: var(--highlight-bg); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .outro-tag { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 12px; }
+
+    .site-footer {
+      margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1500;
+      background: rgba(10, 14, 20, 0.9); backdrop-filter: blur(6px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-width: min(1080px, 88vw); max-height: 80vh; border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55); object-fit: contain; cursor: zoom-out;
+    }
+    .lb-nav {
+      position: fixed; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12);
+      color: #fff; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.26); }
+    .lb-prev { left: 18px; }
+    .lb-next { right: 18px; }
+    .lb-close {
+      position: fixed; top: 18px; right: 20px; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12);
+      color: #fff; font-size: 20px; cursor: pointer;
+    }
+    .lightbox-cap { margin-top: 14px; color: #e6ebf2; font-size: 14px; text-align: center; max-width: 780px; line-height: 1.55; }
+    .lightbox-counter { margin-top: 6px; font-size: 12px; color: #9aa7b8; }
+
+    .back-top {
+      position: fixed; right: 24px; bottom: 28px; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--paper); color: var(--text);
+      box-shadow: var(--shadow); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 800;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .back-top:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 950; }
+    .drawer-backdrop.open { display: block; }
+
+    .loading-state { padding: 48px 16px; text-align: center; color: var(--muted); font-size: 15px; }
+
+    @media (max-width: 980px) {
+      body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+      .topbar-inner { padding: 8px 12px; gap: 8px; }
+      .controls { display: none; }
+      .mobile-toc-btn { display: inline-flex; padding: 6px 9px; font-size: 13px; }
+      .mobile-settings-btn { display: inline-flex; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+      .mobile-pct-badge {
+        display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700;
+        color: var(--accent); background: var(--accent-soft); padding: 4px 8px; border-radius: 999px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .lang-trigger { padding: 5px 9px; font-size: 12.5px; }
+      .brand-title { font-size: 15px; }
+      .brand-icon { width: 22px; height: 22px; }
+
+      .hero-wrap { margin-top: 12px; padding: 0 12px; }
+      .hero-card { grid-template-columns: 1fr; border-radius: 16px; }
+      .hero-media { min-height: 0; aspect-ratio: 16 / 9; order: 1; }
+      .hero-copy { padding: 20px 18px 22px; order: 2; }
+      .hero-kicker { font-size: 11.5px; padding: 4px 10px; margin-bottom: 10px; }
+      .hero-copy h1 { font-size: 25px; margin-bottom: 8px; }
+      .hero-subtitle { font-size: 14px; line-height: 1.65; margin-bottom: 14px; }
+      .hero-stats { gap: 6px 12px; font-size: 12px; margin-bottom: 18px; }
+      .hero-actions { width: 100%; }
+      .hero-btn { flex: 1; justify-content: center; min-height: 44px; font-size: 14.5px; padding: 10px 14px; }
+
+      .layout { grid-template-columns: minmax(0, 1fr); margin: 14px 0 36px; padding: 0; gap: 0; width: 100%; overflow-x: clip; }
+      .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0; width: min(310px, 84vw); max-height: 100vh;
+        border-radius: 0 16px 16px 0; z-index: 1050; transform: translateX(-105%);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        padding: 16px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-close-toc {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+        background: var(--card-bg); color: var(--text); font-size: 16px; cursor: pointer;
+      }
+      .toc-list li a { padding: 10px 10px; font-size: 14px; }
+      .toc-search { padding: 9px 12px; font-size: 14px; }
+
+      .article-paper {
+        padding: 22px 16px 34px; border-radius: 0; border-left: none; border-right: none;
+        box-shadow: none; width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden;
+      }
+      .article-content { line-height: 1.85; min-width: 0; }
+      .article-content p { margin-bottom: 1.15em; text-align: left; }
+      .chapter { margin-top: 34px; scroll-margin-top: 62px; min-width: 0; }
+      .chapter-title { font-size: 19px; gap: 8px; margin-bottom: 14px; }
+      .chapter-idx { font-size: 12px; padding: 2px 7px; }
+      .illust-card { margin: 20px 0 24px; border-radius: 12px; max-width: 100%; }
+      .illust-card figcaption { padding: 9px 12px; font-size: 12px; }
+
+      .diagram-card { margin: 20px 0 24px; padding: 12px 10px 10px; border-radius: 12px; max-width: 100%; overflow: hidden; }
+      .diagram-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .diagram-card svg { width: 580px; min-width: 580px; max-width: none; height: auto; }
+      .diagram-hint { display: block; font-size: 11.5px; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+      .diagram-card figcaption { font-size: 12px; margin-top: 8px; }
+
+      .formula-box { padding: 16px 14px; }
+      .formula-main { font-size: 24px; }
+      .formula-sub { font-size: 12.5px; }
+      .outro-box { margin-top: 36px; padding: 20px 18px 8px; }
+      .site-footer { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 12px; }
+
+      .mobile-dock {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 920;
+        background: color-mix(in srgb, var(--paper) 95%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+      }
+      .dock-btn {
+        appearance: none; border: none; background: transparent; color: var(--text-body);
+        font-family: inherit; font-size: 11.5px; font-weight: 600;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; padding: 5px 4px; border-radius: 10px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dock-btn:active { background: var(--accent-soft); color: var(--accent); }
+      .dock-icon { font-size: 16px; line-height: 1.1; }
+      .dock-btn:disabled { opacity: 0.35; pointer-events: none; }
+
+      .back-top { right: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); width: 38px; height: 38px; font-size: 16px; }
+      .lb-nav { width: 36px; height: 36px; font-size: 16px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      .lightbox img { max-width: 96vw; max-height: 76vh; }
+      .lightbox-cap { font-size: 13px; padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <button class="btn mobile-toc-btn" id="openTocBtn" title="TOC">☰</button>
+        <a class="brand" href="#top">
+          <img class="brand-icon" src="./assets/favicon.svg" alt="" />
+          <span class="brand-title" id="navBrandTitle">小岛经济史</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <span class="mobile-pct-badge" id="mobilePctBadge">0%</span>
+        <button class="btn mobile-settings-btn" id="openSettingsBtn" title="Appearance">Aa</button>
+        <div class="controls">
+          <div class="btn-group" aria-label="Font size">
+            <button class="btn" data-size="15px">A-</button>
+            <button class="btn active" data-size="16.5px">A</button>
+            <button class="btn" data-size="18.5px">A+</button>
+          </div>
+          <div class="btn-group" aria-label="Theme">
+            <button class="btn active" data-theme-btn="light" id="dThemeLight">浅色</button>
+            <button class="btn" data-theme-btn="sepia" id="dThemeSepia">护眼</button>
+            <button class="btn" data-theme-btn="dark" id="dThemeDark">深色</button>
+          </div>
+        </div>
+        <div class="lang-wrap" id="langWrap">
+          <button class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span aria-hidden="true">🌐</span>
+            <span id="langCurrentLabel">简体中文</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Select Language"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <section class="hero-wrap" id="top">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <div class="hero-kicker" id="heroBadge"></div>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn-main" id="startBtn" href="#sec-1"></a>
+          <a class="hero-btn resume-btn" id="resumeBtn" href="#sec-1"></a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img id="heroCoverImg" src="./assets/img/cover.jpg" alt="" class="zoomable-img" />
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-header">
+          <span id="tocHeaderTitle"></span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="readPct">0%</span>
+            <button class="mobile-close-toc" id="closeTocBtn" aria-label="Close">×</button>
+          </div>
+        </div>
+        <input type="search" class="toc-search" id="tocSearch" autocomplete="off" />
+      </div>
+      <div class="toc-scroll" id="tocScroll">
+        <ul class="toc-list" id="tocAll"></ul>
+      </div>
+    </aside>
+
+    <main class="article-paper">
+      <article class="article-content" id="articleContent">
+        <div class="loading-state">Loading…</div>
+      </article>
+      <footer class="site-footer">
+        <span id="footerLeft"></span>
+        <span id="footerRight"></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="settings-sheet" id="settingsSheet" role="dialog" aria-label="Reading Settings">
+    <div class="sheet-handle"></div>
+    <div class="sheet-row">
+      <span class="sheet-label" id="sheetFontLabel"></span>
+      <div class="sheet-btn-group">
+        <button class="btn" data-size="15px" id="mFontS"></button>
+        <button class="btn active" data-size="16.5px" id="mFontN"></button>
+        <button class="btn" data-size="18.5px" id="mFontL"></button>
+        <button class="btn" data-size="20px" id="mFontXL"></button>
+      </div>
+    </div>
+    <div class="sheet-row">
+      <span class="sheet-label" id="sheetThemeLabel"></span>
+      <div class="sheet-btn-group">
+        <button class="btn active" data-theme-btn="light" id="mThemeLight"></button>
+        <button class="btn" data-theme-btn="sepia" id="mThemeSepia"></button>
+        <button class="btn" data-theme-btn="dark" id="mThemeDark"></button>
+      </div>
+    </div>
+    <div class="sheet-row col">
+      <span class="sheet-label" id="sheetLangLabel"></span>
+      <div class="sheet-lang-grid" id="sheetLangGrid"></div>
+    </div>
+  </div>
+
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Reader Bar">
+    <button class="dock-btn" id="dockTocBtn"><span class="dock-icon">☰</span><span id="dockTocLabel"></span></button>
+    <button class="dock-btn" id="dockPrevBtn"><span class="dock-icon">‹</span><span id="dockPrevLabel"></span></button>
+    <button class="dock-btn" id="dockNextBtn"><span class="dock-icon">›</span><span id="dockNextLabel"></span></button>
+    <button class="dock-btn" id="dockSettingsBtn"><span class="dock-icon">Aa</span><span id="dockSettingsLabel"></span></button>
+  </nav>
+
+  <button class="back-top" id="backTopBtn" title="Top">↑</button>
+
+  <script>
+    (function () {
+      const LANGUAGES = [{"code": "zh-CN", "label": "简体中文", "short": "中文"}, {"code": "zh-TW", "label": "繁體中文", "short": "繁中"}, {"code": "en", "label": "English", "short": "EN"}, {"code": "ja", "label": "日本語", "short": "日本語"}, {"code": "ko", "label": "한국어", "short": "한국어"}, {"code": "es", "label": "Español", "short": "ES"}, {"code": "fr", "label": "Français", "short": "FR"}, {"code": "de", "label": "Deutsch", "short": "DE"}, {"code": "pt", "label": "Português", "short": "PT"}];
+      const LANG_MAP = Object.fromEntries(LANGUAGES.map(l => [l.code, l]));
+      window.__ISLAND_I18N = window.__ISLAND_I18N || {};
+
+      const root = document.documentElement;
+      const progressBar = document.getElementById('progressBar');
+      const readPct = document.getElementById('readPct');
+      const mobilePctBadge = document.getElementById('mobilePctBadge');
+      const backTopBtn = document.getElementById('backTopBtn');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const openTocBtn = document.getElementById('openTocBtn');
+      const closeTocBtn = document.getElementById('closeTocBtn');
+      const tocSearch = document.getElementById('tocSearch');
+      const settingsSheet = document.getElementById('settingsSheet');
+      const sheetBackdrop = document.getElementById('sheetBackdrop');
+      const dockPrevBtn = document.getElementById('dockPrevBtn');
+      const dockNextBtn = document.getElementById('dockNextBtn');
+      const langTrigger = document.getElementById('langTrigger');
+      const langMenu = document.getElementById('langMenu');
+      const langCurrentLabel = document.getElementById('langCurrentLabel');
+      const sheetLangGrid = document.getElementById('sheetLangGrid');
+
+      let currentLang = 'en';
+      let currentData = null;
+      let chapters = [];
+      let tocLinks = new Map();
+      let allZoomImgs = [];
+      let activeIndex = 0;
+      let lastSavedId = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function mdInline(s) {
+        return esc(s)
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+?)\*/g, '<em>$1</em>');
+      }
+
+      function matchLangTag(raw) {
+        if (!raw) return null;
+        if (LANG_MAP[raw]) return raw;
+        const l = String(raw).toLowerCase();
+        if (l.startsWith('zh-tw') || l.startsWith('zh-hk') || l.startsWith('zh-mo') || l.includes('hant')) return 'zh-TW';
+        if (l.startsWith('zh')) return 'zh-CN';
+        if (l.startsWith('en')) return 'en';
+        if (l.startsWith('ja')) return 'ja';
+        if (l.startsWith('ko')) return 'ko';
+        if (l.startsWith('es')) return 'es';
+        if (l.startsWith('fr')) return 'fr';
+        if (l.startsWith('de')) return 'de';
+        if (l.startsWith('pt')) return 'pt';
+        return null;
+      }
+
+      function detectInitialLang() {
+        try {
+          const q = new URLSearchParams(window.location.search).get('lang');
+          const mq = matchLangTag(q);
+          if (mq) return mq;
+        } catch (e) {}
+        try {
+          const saved = localStorage.getItem('island_site_lang');
+          if (saved && LANG_MAP[saved]) return saved;
+        } catch (e) {}
+        const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for (const raw of prefs) {
+          const m = matchLangTag(raw);
+          if (m) return m;
+        }
+        return 'en';
+      }
+
+      function loadLangBundle(code) {
+        return new Promise((resolve, reject) => {
+          if (window.__ISLAND_I18N[code]) return resolve(window.__ISLAND_I18N[code]);
+          const sc = document.createElement('script');
+          sc.src = './assets/i18n/' + code + '.js';
+          sc.onload = () => {
+            if (window.__ISLAND_I18N[code]) resolve(window.__ISLAND_I18N[code]);
+            else reject(new Error('Bundle missing for ' + code));
+          };
+          sc.onerror = () => reject(new Error('Failed to load ' + code));
+          document.head.appendChild(sc);
+        });
+      }
+
+      // Parameterized SVG Mechanism Diagrams (100% localized!)
+      function renderDiagramSvg(key, d, isLatin) {
+        const s = isLatin ? 0.86 : 1.0;
+        const fs = n => (n * s).toFixed(1);
+        if (key === 'hyperinflation') {
+          return `<svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <rect x="16" y="34" width="188" height="186" rx="12" fill="rgba(217,83,79,0.08)" stroke="#d9534f" stroke-width="1.6"/>
+            <text x="110" y="64" text-anchor="middle" data-maxw="174" font-size="${fs(13.5)}" font-weight="700" fill="#d9534f">${esc(d.t_bad)}</text>
+            <text x="110" y="92" text-anchor="middle" data-maxw="174" font-size="${fs(11.5)}" fill="var(--text)">${esc(d.b1)}</text>
+            <text x="110" y="114" text-anchor="middle" data-maxw="174" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.b2)}</text>
+            <text x="110" y="136" text-anchor="middle" data-maxw="174" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.b3)}</text>
+            <text x="110" y="158" text-anchor="middle" data-maxw="174" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.b4)}</text>
+            <rect x="26" y="176" width="168" height="28" rx="6" fill="#d9534f"/>
+            <text x="110" y="194" text-anchor="middle" data-maxw="156" font-size="${fs(11)}" font-weight="700" fill="#fff">${esc(d.b5)}</text>
+            <rect x="232" y="20" width="224" height="96" rx="10" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="344" y="45" text-anchor="middle" data-maxw="208" font-size="${fs(13)}" font-weight="700" fill="var(--accent)">${esc(d.s1_t)}</text>
+            <text x="344" y="68" text-anchor="middle" data-maxw="208" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.s1_1)}</text>
+            <text x="344" y="88" text-anchor="middle" data-maxw="208" font-size="${fs(11)}" fill="var(--muted)">${esc(d.s1_2)}</text>
+            <rect x="476" y="20" width="228" height="96" rx="10" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="590" y="45" text-anchor="middle" data-maxw="212" font-size="${fs(13)}" font-weight="700" fill="var(--accent)">${esc(d.s2_t)}</text>
+            <text x="590" y="68" text-anchor="middle" data-maxw="212" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.s2_1)}</text>
+            <text x="590" y="88" text-anchor="middle" data-maxw="212" font-size="${fs(11)}" fill="var(--muted)">${esc(d.s2_2)}</text>
+            <rect x="232" y="136" width="224" height="102" rx="10" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="344" y="162" text-anchor="middle" data-maxw="208" font-size="${fs(13)}" font-weight="700" fill="var(--accent)">${esc(d.s3_t)}</text>
+            <text x="344" y="185" text-anchor="middle" data-maxw="208" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.s3_1)}</text>
+            <text x="344" y="205" text-anchor="middle" data-maxw="208" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.s3_2)}</text>
+            <text x="344" y="224" text-anchor="middle" data-maxw="208" font-size="${fs(10.8)}" fill="var(--muted)">${esc(d.s3_3)}</text>
+            <rect x="476" y="136" width="228" height="102" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="590" y="162" text-anchor="middle" data-maxw="212" font-size="${fs(13)}" font-weight="700" fill="var(--accent)">${esc(d.s4_t)}</text>
+            <text x="590" y="185" text-anchor="middle" data-maxw="212" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.s4_1)}</text>
+            <text x="590" y="205" text-anchor="middle" data-maxw="212" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.s4_2)}</text>
+            <text x="590" y="224" text-anchor="middle" data-maxw="212" font-size="${fs(11.2)}" font-weight="700" fill="var(--accent)">${esc(d.s4_3)}</text>
+          </svg>`;
+        }
+        if (key === 'monetary') {
+          return `<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/></marker></defs>
+            <rect x="16" y="75" width="150" height="105" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="91" y="114" text-anchor="middle" data-maxw="138" font-size="${fs(15)}" font-weight="700" fill="var(--text)">${esc(d.cb_t)}</text>
+            <text x="91" y="138" text-anchor="middle" data-maxw="138" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.cb_1)}</text>
+            <text x="91" y="157" text-anchor="middle" data-maxw="138" font-size="${fs(11.5)}" fill="var(--accent)" font-weight="600">${esc(d.cb_2)}</text>
+            <rect x="210" y="20" width="188" height="58" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="304" y="45" text-anchor="middle" data-maxw="174" font-size="${fs(13.5)}" font-weight="600" fill="var(--text)">${esc(d.t1_t)}</text>
+            <text x="304" y="64" text-anchor="middle" data-maxw="174" font-size="${fs(11)}" fill="var(--muted)">${esc(d.t1_1)}</text>
+            <rect x="210" y="98" width="188" height="58" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="304" y="123" text-anchor="middle" data-maxw="174" font-size="${fs(13.5)}" font-weight="600" fill="var(--text)">${esc(d.t2_t)}</text>
+            <text x="304" y="142" text-anchor="middle" data-maxw="174" font-size="${fs(11)}" fill="var(--muted)">${esc(d.t2_1)}</text>
+            <rect x="210" y="176" width="188" height="58" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="304" y="201" text-anchor="middle" data-maxw="174" font-size="${fs(13.5)}" font-weight="600" fill="var(--text)">${esc(d.t3_t)}</text>
+            <text x="304" y="220" text-anchor="middle" data-maxw="174" font-size="${fs(11)}" fill="var(--muted)">${esc(d.t3_1)}</text>
+            <path d="M 166 110 L 206 52" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <path d="M 166 127 L 206 127" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <path d="M 166 145 L 206 202" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <rect x="440" y="75" width="116" height="105" rx="12" fill="var(--card-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="498" y="114" text-anchor="middle" data-maxw="104" font-size="${fs(14)}" font-weight="700" fill="var(--text)">${esc(d.bk_t)}</text>
+            <text x="498" y="137" text-anchor="middle" data-maxw="104" font-size="${fs(11)}" fill="var(--muted)">${esc(d.bk_1)}</text>
+            <text x="498" y="156" text-anchor="middle" data-maxw="104" font-size="${fs(11)}" fill="var(--muted)">${esc(d.bk_2)}</text>
+            <path d="M 398 49 L 436 106" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <path d="M 398 127 L 436 127" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <path d="M 398 205 L 436 148" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <rect x="594" y="42" width="112" height="72" rx="10" fill="var(--highlight-bg)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="650" y="73" text-anchor="middle" data-maxw="100" font-size="${fs(13.5)}" font-weight="600" fill="var(--text)">${esc(d.e1_t)}</text>
+            <text x="650" y="94" text-anchor="middle" data-maxw="100" font-size="${fs(11)}" fill="var(--muted)">${esc(d.e1_1)}</text>
+            <rect x="594" y="142" width="112" height="72" rx="10" fill="var(--highlight-bg)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="650" y="173" text-anchor="middle" data-maxw="100" font-size="${fs(13.5)}" font-weight="600" fill="var(--text)">${esc(d.e2_t)}</text>
+            <text x="650" y="194" text-anchor="middle" data-maxw="100" font-size="${fs(11)}" fill="var(--muted)">${esc(d.e2_1)}</text>
+            <path d="M 556 112 L 590 82" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+            <path d="M 556 142 L 590 174" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+          </svg>`;
+        }
+        if (key === 'depression') {
+          return `<svg viewBox="0 0 720 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d9534f"/></marker>
+              <marker id="arr2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/></marker>
+            </defs>
+            <rect x="22" y="22" width="172" height="52" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.5"/>
+            <text x="108" y="45" text-anchor="middle" data-maxw="160" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.n1_t)}</text>
+            <text x="108" y="63" text-anchor="middle" data-maxw="160" font-size="${fs(10.8)}" fill="var(--muted)">${esc(d.n1_1)}</text>
+            <rect x="252" y="22" width="172" height="52" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.5"/>
+            <text x="338" y="45" text-anchor="middle" data-maxw="160" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.n2_t)}</text>
+            <text x="338" y="63" text-anchor="middle" data-maxw="160" font-size="${fs(10.8)}" fill="var(--muted)">${esc(d.n2_1)}</text>
+            <rect x="252" y="160" width="172" height="52" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.5"/>
+            <text x="338" y="183" text-anchor="middle" data-maxw="160" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.n3_t)}</text>
+            <text x="338" y="201" text-anchor="middle" data-maxw="160" font-size="${fs(10.8)}" fill="var(--muted)">${esc(d.n3_1)}</text>
+            <rect x="22" y="160" width="172" height="52" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.5"/>
+            <text x="108" y="183" text-anchor="middle" data-maxw="160" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.n4_t)}</text>
+            <text x="108" y="201" text-anchor="middle" data-maxw="160" font-size="${fs(10.8)}" fill="var(--muted)">${esc(d.n4_1)}</text>
+            <path d="M 194 48 L 246 48" stroke="#d9534f" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+            <path d="M 338 74 L 338 154" stroke="#d9534f" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+            <path d="M 252 186 L 200 186" stroke="#d9534f" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+            <path d="M 108 160 L 108 80" stroke="#d9534f" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+            <text x="223" y="122" text-anchor="middle" data-maxw="190" font-size="${fs(13.5)}" font-weight="700" fill="#d9534f">${esc(d.mid)}</text>
+            <rect x="480" y="54" width="220" height="130" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="590" y="84" text-anchor="middle" data-maxw="204" font-size="${fs(14.5)}" font-weight="700" fill="var(--accent)">${esc(d.r_t)}</text>
+            <text x="590" y="109" text-anchor="middle" data-maxw="204" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.r_1)}</text>
+            <text x="590" y="132" text-anchor="middle" data-maxw="204" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.r_2)}</text>
+            <text x="590" y="155" text-anchor="middle" data-maxw="204" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.r_3)}</text>
+            <path d="M 480 120 L 430 168" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arr2b)"/>
+          </svg>`;
+        }
+        if (key === 'smile_curve') {
+          return `<svg viewBox="0 0 720 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <line x1="65" y1="205" x2="675" y2="205" stroke="var(--border)" stroke-width="1.5"/>
+            <line x1="65" y1="205" x2="65" y2="25" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="55" y="34" text-anchor="end" data-maxw="52" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.y_hi)}</text>
+            <text x="55" y="116" text-anchor="end" data-maxw="52" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.y_mid)}</text>
+            <text x="55" y="200" text-anchor="end" data-maxw="52" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.y_lo)}</text>
+            <text x="670" y="226" text-anchor="end" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.x_lbl)}</text>
+            <path d="M 100 50 Q 365 255 630 50" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="135" cy="76" r="7" fill="var(--accent)"/>
+            <circle cx="365" cy="152" r="7" fill="#e67e22"/>
+            <circle cx="595" cy="76" r="7" fill="var(--accent)"/>
+            <rect x="76" y="16" width="182" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+            <text x="167" y="38" text-anchor="middle" data-maxw="170" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.l_t)}</text>
+            <text x="167" y="55" text-anchor="middle" data-maxw="170" font-size="${fs(11)}" fill="var(--accent)">${esc(d.l_1)}</text>
+            <rect x="268" y="100" width="194" height="44" rx="8" fill="var(--card-bg)" stroke="#e67e22" stroke-width="1.4"/>
+            <text x="365" y="120" text-anchor="middle" data-maxw="182" font-size="${fs(12.5)}" font-weight="700" fill="var(--text)">${esc(d.m_t)}</text>
+            <text x="365" y="136" text-anchor="middle" data-maxw="182" font-size="${fs(10.8)}" fill="#e67e22">${esc(d.m_1)}</text>
+            <rect x="476" y="16" width="188" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+            <text x="570" y="38" text-anchor="middle" data-maxw="176" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.r_t)}</text>
+            <text x="570" y="55" text-anchor="middle" data-maxw="176" font-size="${fs(11)}" fill="var(--accent)">${esc(d.r_1)}</text>
+            <text x="365" y="190" text-anchor="middle" data-maxw="560" font-size="${fs(11.5)}" fill="var(--muted)">${esc(d.bot)}</text>
+          </svg>`;
+        }
+        if (key === 'currency_tide') {
+          return `<svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/></marker></defs>
+            <rect x="14" y="34" width="210" height="150" rx="12" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="119" y="62" text-anchor="middle" data-maxw="196" font-size="${fs(13.5)}" font-weight="700" fill="var(--accent)">${esc(d.s1_t)}</text>
+            <text x="119" y="90" text-anchor="middle" data-maxw="196" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.s1_1)}</text>
+            <text x="119" y="112" text-anchor="middle" data-maxw="196" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.s1_2)}</text>
+            <text x="119" y="136" text-anchor="middle" data-maxw="196" font-size="${fs(11.2)}" fill="var(--muted)">${esc(d.s1_3)}</text>
+            <text x="119" y="158" text-anchor="middle" data-maxw="196" font-size="${fs(11.2)}" fill="var(--muted)">${esc(d.s1_4)}</text>
+            <rect x="255" y="34" width="210" height="150" rx="12" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.5"/>
+            <text x="360" y="62" text-anchor="middle" data-maxw="196" font-size="${fs(13.5)}" font-weight="700" fill="#d9534f">${esc(d.s2_t)}</text>
+            <text x="360" y="90" text-anchor="middle" data-maxw="196" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.s2_1)}</text>
+            <text x="360" y="112" text-anchor="middle" data-maxw="196" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.s2_2)}</text>
+            <text x="360" y="136" text-anchor="middle" data-maxw="196" font-size="${fs(11.2)}" fill="var(--muted)">${esc(d.s2_3)}</text>
+            <text x="360" y="158" text-anchor="middle" data-maxw="196" font-size="${fs(11.2)}" fill="var(--muted)">${esc(d.s2_4)}</text>
+            <rect x="496" y="34" width="210" height="150" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="601" y="62" text-anchor="middle" data-maxw="196" font-size="${fs(13.5)}" font-weight="700" fill="var(--accent)">${esc(d.s3_t)}</text>
+            <text x="601" y="90" text-anchor="middle" data-maxw="196" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.s3_1)}</text>
+            <text x="601" y="112" text-anchor="middle" data-maxw="196" font-size="${fs(11.8)}" fill="var(--text)">${esc(d.s3_2)}</text>
+            <text x="601" y="136" text-anchor="middle" data-maxw="196" font-size="${fs(11.2)}" fill="var(--muted)">${esc(d.s3_3)}</text>
+            <text x="601" y="158" text-anchor="middle" data-maxw="196" font-size="${fs(11.2)}" fill="var(--muted)">${esc(d.s3_4)}</text>
+            <path d="M 224 108 L 249 108" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr4)"/>
+            <path d="M 465 108 L 490 108" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr4)"/>
+          </svg>`;
+        }
+        if (key === 'derivatives') {
+          return `<svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e67e22"/></marker></defs>
+            <rect x="14" y="42" width="144" height="168" rx="12" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="86" y="70" text-anchor="middle" data-maxw="132" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.b1_t)}</text>
+            <rect x="26" y="86" width="120" height="26" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+            <text x="86" y="103" text-anchor="middle" data-maxw="110" font-size="${fs(10.8)}" fill="var(--text)">${esc(d.b1_1)}</text>
+            <rect x="26" y="122" width="120" height="26" rx="6" fill="rgba(230,126,34,0.12)" stroke="#e67e22" stroke-width="1"/>
+            <text x="86" y="139" text-anchor="middle" data-maxw="110" font-size="${fs(10.8)}" fill="var(--text)">${esc(d.b1_2)}</text>
+            <rect x="26" y="158" width="120" height="26" rx="6" fill="rgba(217,83,79,0.12)" stroke="#d9534f" stroke-width="1"/>
+            <text x="86" y="175" text-anchor="middle" data-maxw="110" font-size="${fs(10.8)}" fill="#d9534f">${esc(d.b1_3)}</text>
+            <path d="M 158 126 L 186 126" stroke="#e67e22" stroke-width="1.8" fill="none" marker-end="url(#arr6)"/>
+            <rect x="192" y="42" width="152" height="168" rx="12" fill="var(--card-bg)" stroke="#e67e22" stroke-width="1.5"/>
+            <text x="268" y="68" text-anchor="middle" data-maxw="140" font-size="${fs(13)}" font-weight="700" fill="var(--text)">${esc(d.b2_t)}</text>
+            <rect x="204" y="84" width="128" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+            <text x="268" y="104" text-anchor="middle" data-maxw="118" font-size="${fs(11)}" font-weight="600" fill="var(--accent)">${esc(d.b2_1)}</text>
+            <rect x="204" y="124" width="128" height="32" rx="6" fill="rgba(230,126,34,0.14)" stroke="#e67e22" stroke-width="1.2"/>
+            <text x="268" y="144" text-anchor="middle" data-maxw="118" font-size="${fs(11)}" font-weight="600" fill="#e67e22">${esc(d.b2_2)}</text>
+            <rect x="204" y="164" width="128" height="32" rx="6" fill="rgba(217,83,79,0.14)" stroke="#d9534f" stroke-width="1.2"/>
+            <text x="268" y="184" text-anchor="middle" data-maxw="118" font-size="${fs(11)}" font-weight="600" fill="#d9534f">${esc(d.b2_3)}</text>
+            <path d="M 344 150 L 374 126" stroke="#e67e22" stroke-width="1.8" fill="none" marker-end="url(#arr6)"/>
+            <rect x="380" y="34" width="164" height="184" rx="14" fill="rgba(230,126,34,0.09)" stroke="#e67e22" stroke-width="1.8"/>
+            <rect x="392" y="84" width="140" height="118" rx="10" fill="var(--paper)" stroke="#d9534f" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <text x="462" y="58" text-anchor="middle" data-maxw="150" font-size="${fs(13)}" font-weight="700" fill="#e67e22">${esc(d.b3_t)}</text>
+            <rect x="412" y="96" width="100" height="28" rx="14" fill="#f1c40f"/>
+            <text x="462" y="114" text-anchor="middle" data-maxw="90" font-size="${fs(12)}" font-weight="800" fill="#2c2400">${esc(d.b3_star)}</text>
+            <text x="462" y="146" text-anchor="middle" data-maxw="128" font-size="${fs(10.8)}" fill="var(--text)">${esc(d.b3_1)}</text>
+            <text x="462" y="164" text-anchor="middle" data-maxw="128" font-size="${fs(10.8)}" fill="var(--text)">${esc(d.b3_2)}</text>
+            <text x="462" y="186" text-anchor="middle" data-maxw="128" font-size="${fs(10.5)}" fill="#d9534f" font-weight="600">${esc(d.b3_3)}</text>
+            <path d="M 544 126 L 572 126" stroke="#e67e22" stroke-width="1.8" fill="none" marker-end="url(#arr6)"/>
+            <rect x="578" y="52" width="128" height="148" rx="12" fill="rgba(217,83,79,0.08)" stroke="#d9534f" stroke-width="1.6"/>
+            <text x="642" y="84" text-anchor="middle" data-maxw="116" font-size="${fs(13)}" font-weight="700" fill="#d9534f">${esc(d.b4_t)}</text>
+            <text x="642" y="112" text-anchor="middle" data-maxw="116" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.b4_1)}</text>
+            <text x="642" y="134" text-anchor="middle" data-maxw="116" font-size="${fs(11.2)}" fill="var(--text)">${esc(d.b4_2)}</text>
+            <text x="642" y="164" text-anchor="middle" data-maxw="116" font-size="${fs(11)}" font-weight="700" fill="#d9534f">${esc(d.b4_3)}</text>
+          </svg>`;
+        }
+        if (key === 'subprime') {
+          return `<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(d.caption)}">
+            <defs><marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d9534f"/></marker></defs>
+            <rect x="14" y="20" width="154" height="68" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="91" y="47" text-anchor="middle" data-maxw="142" font-size="${fs(12.5)}" font-weight="700" fill="var(--text)">${esc(d.s1_t)}</text>
+            <text x="91" y="68" text-anchor="middle" data-maxw="142" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s1_1)}</text>
+            <rect x="194" y="20" width="160" height="68" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="274" y="47" text-anchor="middle" data-maxw="148" font-size="${fs(12.5)}" font-weight="700" fill="var(--text)">${esc(d.s2_t)}</text>
+            <text x="274" y="68" text-anchor="middle" data-maxw="148" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s2_1)}</text>
+            <rect x="380" y="20" width="154" height="68" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.6"/>
+            <text x="457" y="47" text-anchor="middle" data-maxw="142" font-size="${fs(12.5)}" font-weight="700" fill="#d9534f">${esc(d.s3_t)}</text>
+            <text x="457" y="68" text-anchor="middle" data-maxw="142" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s3_1)}</text>
+            <rect x="560" y="20" width="146" height="68" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.6"/>
+            <text x="633" y="47" text-anchor="middle" data-maxw="134" font-size="${fs(12.5)}" font-weight="700" fill="#d9534f">${esc(d.s4_t)}</text>
+            <text x="633" y="68" text-anchor="middle" data-maxw="134" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s4_1)}</text>
+            <path d="M 168 54 L 188 54" stroke="#d9534f" stroke-width="1.7" fill="none" marker-end="url(#arr5)"/>
+            <path d="M 354 54 L 374 54" stroke="#d9534f" stroke-width="1.7" fill="none" marker-end="url(#arr5)"/>
+            <path d="M 534 54 L 554 54" stroke="#d9534f" stroke-width="1.7" fill="none" marker-end="url(#arr5)"/>
+            <path d="M 633 88 L 633 134" stroke="#d9534f" stroke-width="1.7" fill="none" marker-end="url(#arr5)"/>
+            <rect x="498" y="140" width="208" height="82" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.6"/>
+            <text x="602" y="168" text-anchor="middle" data-maxw="194" font-size="${fs(13)}" font-weight="700" fill="#d9534f">${esc(d.s5_t)}</text>
+            <text x="602" y="190" text-anchor="middle" data-maxw="194" font-size="${fs(11)}" fill="var(--text)">${esc(d.s5_1)}</text>
+            <text x="602" y="208" text-anchor="middle" data-maxw="194" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s5_2)}</text>
+            <rect x="252" y="140" width="214" height="82" rx="10" fill="var(--card-bg)" stroke="#d9534f" stroke-width="1.6"/>
+            <text x="359" y="168" text-anchor="middle" data-maxw="200" font-size="${fs(13)}" font-weight="700" fill="#d9534f">${esc(d.s6_t)}</text>
+            <text x="359" y="190" text-anchor="middle" data-maxw="200" font-size="${fs(11)}" fill="var(--text)">${esc(d.s6_1)}</text>
+            <text x="359" y="208" text-anchor="middle" data-maxw="200" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s6_2)}</text>
+            <rect x="14" y="140" width="206" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7"/>
+            <text x="117" y="168" text-anchor="middle" data-maxw="192" font-size="${fs(13)}" font-weight="700" fill="var(--accent)">${esc(d.s7_t)}</text>
+            <text x="117" y="190" text-anchor="middle" data-maxw="192" font-size="${fs(11)}" fill="var(--text)">${esc(d.s7_1)}</text>
+            <text x="117" y="208" text-anchor="middle" data-maxw="192" font-size="${fs(10.5)}" fill="var(--muted)">${esc(d.s7_2)}</text>
+            <path d="M 498 181 L 472 181" stroke="#d9534f" stroke-width="1.7" fill="none" marker-end="url(#arr5)"/>
+            <path d="M 252 181 L 226 181" stroke="#d9534f" stroke-width="1.7" fill="none" marker-end="url(#arr5)"/>
+          </svg>`;
+        }
+        return '';
+      }
+
+      function renderLanguageMenus() {
+        langMenu.innerHTML = LANGUAGES.map(l =>
+          `<button class="lang-item ${l.code === currentLang ? 'active' : ''}" role="option" aria-selected="${l.code === currentLang}" data-lang-pick="${l.code}">
+            <span>${esc(l.label)}</span><span class="lang-code-tag">${esc(l.code)}</span>
+          </button>`
+        ).join('');
+        sheetLangGrid.innerHTML = LANGUAGES.map(l =>
+          `<button class="btn ${l.code === currentLang ? 'active' : ''}" data-lang-pick="${l.code}">${esc(l.label)}</button>`
+        ).join('');
+        const cur = LANG_MAP[currentLang];
+        langCurrentLabel.textContent = window.innerWidth <= 980 ? cur.short : cur.label;
+      }
+
+      function renderPage(data, preserveChapterId) {
+        currentData = data;
+        currentLang = data.lang;
+        const isLatin = !['zh-CN', 'zh-TW', 'ja', 'ko'].includes(currentLang);
+        const ui = data.ui;
+        const meta = data.meta;
+
+        root.setAttribute('lang', currentLang);
+        document.title = meta.pageTitle;
+        const descEl = document.querySelector('meta[name="description"]');
+        if (descEl) descEl.setAttribute('content', meta.subtitle);
+
+        // Topbar & Hero
+        document.getElementById('navBrandTitle').textContent = meta.title;
+        document.getElementById('openTocBtn').textContent = ui.mobileTocBtn;
+        document.getElementById('dThemeLight').textContent = ui.themeLight;
+        document.getElementById('dThemeSepia').textContent = ui.themeSepia;
+        document.getElementById('dThemeDark').textContent = ui.themeDark;
+        document.getElementById('heroBadge').textContent = meta.badge;
+        document.getElementById('heroTitle').textContent = meta.title;
+        document.getElementById('heroSubtitle').textContent = meta.subtitle;
+        document.getElementById('startBtn').textContent = ui.startReading;
+        const coverImg = document.getElementById('heroCoverImg');
+        coverImg.alt = meta.title;
+        coverImg.dataset.caption = meta.coverCaption;
+
+        let imgCount = 1;
+        let diagCount = 0;
+        data.chapters.forEach(ch => ch.blocks.forEach(b => {
+          if (b.type === 'img') imgCount++;
+          if (b.type === 'diagram') diagCount++;
+        }));
+
+        const stat1 = ui.statChapters.replace('{n}', '<strong>' + data.chapters.length + '</strong>').replace('{n}', data.chapters.length);
+        const stat2 = ui.statReadTime.replace('{m}', '<strong>' + ui.readMins + '</strong>');
+        const stat3 = ui.statMedia.replace('{img}', '<strong>' + imgCount + '</strong>').replace('{diag}', '<strong>' + diagCount + '</strong>');
+        document.getElementById('heroStats').innerHTML =
+          `<span>${stat1}</span><span>${stat2}</span><span>${stat3}</span>`;
+
+        // Sidebar TOC
+        document.getElementById('tocHeaderTitle').textContent = ui.tocTitle + ' · ' + data.chapters.length + (ui.tocCountSuffix ? ' ' + ui.tocCountSuffix : '');
+        tocSearch.placeholder = ui.searchPlaceholder;
+        tocSearch.value = '';
+        document.getElementById('tocAll').innerHTML = data.chapters.map((ch, idx) => {
+          const sid = 'sec-' + (idx + 1);
+          return `<li data-title="${esc(ch.title)}"><a href="#${sid}" data-target="${sid}"><span class="toc-num">${esc(ch.num)}</span><span class="toc-label">${esc(ch.title)}</span></a></li>`;
+        }).join('');
+
+        // Article Body (NO Preface — directly starts with Chapter 01!)
+        const htmlParts = [];
+        data.chapters.forEach((ch, idx) => {
+          const sid = 'sec-' + (idx + 1);
+          htmlParts.push(`<section class="chapter" id="${sid}" data-num="${esc(ch.num)}" data-title="${esc(ch.title)}">`);
+          htmlParts.push(`<h2 class="chapter-title"><span class="chapter-idx">${esc(ch.num)}</span>${esc(ch.title)}</h2>`);
+          ch.blocks.forEach(b => {
+            if (b.type === 'p') {
+              htmlParts.push(`<p>${mdInline(b.text)}</p>`);
+            } else if (b.type === 'bullet') {
+              htmlParts.push(`<p class="bullet-p">${mdInline(b.text)}</p>`);
+            } else if (b.type === 'formula') {
+              htmlParts.push(`<div class="formula-box"><div class="formula-main">${esc(b.main)}</div><div class="formula-sub">${esc(ui.formulaSub)}</div></div>`);
+            } else if (b.type === 'img') {
+              htmlParts.push(`<figure class="illust-card"><img src="${esc(b.src)}" alt="${esc(b.caption)}" loading="lazy" class="zoomable-img" data-caption="${esc(b.caption)}" /><figcaption>${esc(b.caption)}</figcaption></figure>`);
+            } else if (b.type === 'diagram') {
+              const diagData = data.diagrams[b.key];
+              if (diagData) {
+                htmlParts.push(`<figure class="diagram-card"><div class="diagram-hint">${esc(ui.diagramHint)}</div><div class="diagram-scroll">${renderDiagramSvg(b.key, diagData, isLatin)}</div><figcaption>${esc(diagData.caption)}</figcaption></figure>`);
+              }
+            }
+          });
+          htmlParts.push('</section>');
+        });
+
+        if (data.outro && data.outro.length) {
+          htmlParts.push('<section class="outro-box" id="outro">');
+          htmlParts.push(`<div class="outro-tag">${esc(ui.outroTag)}</div>`);
+          data.outro.forEach(p => htmlParts.push(`<p>${mdInline(p)}</p>`));
+          htmlParts.push('</section>');
+        }
+
+        document.getElementById('articleContent').innerHTML = htmlParts.join('');
+        // Auto-fit any long SVG diagram label cleanly inside its box across all scripts/fonts
+        document.querySelectorAll('.diagram-card svg text[data-maxw]').forEach(el => {
+          try {
+            const maxW = parseFloat(el.dataset.maxw);
+            const len = el.getComputedTextLength();
+            if (maxW > 0 && len > maxW) {
+              const curSize = parseFloat(el.getAttribute('font-size')) || 11;
+              const nextSize = Math.max(7.2, curSize * (maxW / len) * 0.98);
+              el.setAttribute('font-size', nextSize.toFixed(1));
+            }
+          } catch (e) {}
+        });
+        document.getElementById('footerLeft').textContent = meta.footerLeft;
+        document.getElementById('footerRight').textContent = meta.footerRight;
+
+        // Settings Sheet & Mobile Dock Labels
+        document.getElementById('sheetFontLabel').textContent = ui.sheetFont;
+        document.getElementById('sheetThemeLabel').textContent = ui.sheetTheme;
+        document.getElementById('sheetLangLabel').textContent = ui.sheetLang;
+        document.getElementById('mFontS').textContent = ui.fontSmall;
+        document.getElementById('mFontN').textContent = ui.fontNormal;
+        document.getElementById('mFontL').textContent = ui.fontLarge;
+        document.getElementById('mFontXL').textContent = ui.fontXLarge;
+        document.getElementById('mThemeLight').textContent = ui.themeLight;
+        document.getElementById('mThemeSepia').textContent = ui.themeSepia;
+        document.getElementById('mThemeDark').textContent = ui.themeDark;
+        document.getElementById('dockTocLabel').textContent = ui.dockToc;
+        document.getElementById('dockPrevLabel').textContent = ui.dockPrev;
+        document.getElementById('dockNextLabel').textContent = ui.dockNext;
+        document.getElementById('dockSettingsLabel').textContent = ui.dockSettings;
+
+        renderLanguageMenus();
+        rebindDynamicElements(preserveChapterId);
+      }
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      let lbIdx = 0;
+      let touchStartX = 0;
+
+      function openLightbox(idx) {
+        if (!allZoomImgs.length) return;
+        lbIdx = (idx + allZoomImgs.length) % allZoomImgs.length;
+        const img = allZoomImgs[lbIdx];
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = img.dataset.caption || img.alt || '';
+        const hint = currentData ? currentData.ui.lightboxHint : '';
+        lightboxCounter.textContent = (lbIdx + 1) + ' / ' + allZoomImgs.length + (hint ? ' · ' + hint : '');
+        lightbox.classList.add('open');
+      }
+      function closeLightbox() { lightbox.classList.remove('open'); }
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx - 1); });
+      document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx + 1); });
+      lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target === lightboxImg) closeLightbox(); });
+      lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      lightbox.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) openLightbox(dx < 0 ? lbIdx + 1 : lbIdx - 1);
+      }, { passive: true });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLightbox(); closeLangMenu(); closeSheet(); closeDrawer(); }
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+      });
+
+      function rebindDynamicElements(preserveChapterId) {
+        chapters = Array.from(document.querySelectorAll('.chapter'));
+        tocLinks = new Map();
+        document.querySelectorAll('.toc-list a').forEach(a => {
+          tocLinks.set(a.dataset.target, a);
+          a.addEventListener('click', closeDrawer);
+        });
+        allZoomImgs = Array.from(document.querySelectorAll('.zoomable-img'));
+        allZoomImgs.forEach((img, idx) => {
+          img.onclick = () => openLightbox(idx);
+        });
+
+        // Resume button
+        const resumeBtn = document.getElementById('resumeBtn');
+        resumeBtn.classList.remove('show');
+        try {
+          const savedId = localStorage.getItem('island_last_chapter');
+          if (savedId && savedId !== 'sec-1') {
+            const targetEl = document.getElementById(savedId);
+            if (targetEl && currentData) {
+              resumeBtn.href = '#' + savedId;
+              resumeBtn.textContent = currentData.ui.resumePrefix + targetEl.dataset.num + ' ' + targetEl.dataset.title;
+              resumeBtn.classList.add('show');
+            }
+          }
+        } catch (e) {}
+
+        if (preserveChapterId) {
+          const el = document.getElementById(preserveChapterId);
+          if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        onScroll();
+      }
+
+      async function switchLanguage(code, userInitiated) {
+        if (!LANG_MAP[code]) code = 'en';
+        closeLangMenu();
+        closeSheet();
+        const prevChapterId = (userInitiated && window.scrollY > 360 && chapters[activeIndex]) ? chapters[activeIndex].id : null;
+        try {
+          const data = await loadLangBundle(code);
+          renderPage(data, prevChapterId);
+          if (userInitiated) {
+            try { localStorage.setItem('island_site_lang', code); } catch (e) {}
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.set('lang', code);
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
+          }
+        } catch (err) {
+          console.error(err);
+          if (code !== 'zh-CN') switchLanguage('zh-CN', false);
+        }
+      }
+
+      // Language Dropdown Interactions
+      function closeLangMenu() { langMenu.classList.remove('open'); langTrigger.setAttribute('aria-expanded', 'false'); }
+      langTrigger.addEventListener('click', e => {
+        e.stopPropagation();
+        const isOpen = langMenu.classList.toggle('open');
+        langTrigger.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', e => {
+        const pick = e.target.closest('[data-lang-pick]');
+        if (pick) { switchLanguage(pick.dataset.langPick, true); return; }
+        if (!e.target.closest('#langWrap')) closeLangMenu();
+      });
+
+      // Theme & Font Size
+      const themeBtns = document.querySelectorAll('[data-theme-btn]');
+      function applyTheme(theme) {
+        if (theme === 'light') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', theme);
+        themeBtns.forEach(b => b.classList.toggle('active', b.dataset.themeBtn === theme));
+        try { localStorage.setItem('island_site_theme', theme); } catch (e) {}
+      }
+      themeBtns.forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn)));
+      try { const t = localStorage.getItem('island_site_theme'); if (t) applyTheme(t); } catch (e) {}
+
+      const sizeBtns = document.querySelectorAll('[data-size]');
+      function applySize(size) {
+        root.style.setProperty('--font-size', size);
+        sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.size === size));
+        try { localStorage.setItem('island_site_size', size); } catch (e) {}
+      }
+      sizeBtns.forEach(btn => btn.addEventListener('click', () => applySize(btn.dataset.size)));
+      try { const s = localStorage.getItem('island_site_size'); if (s) applySize(s); } catch (e) {}
+
+      // Drawer & Sheet
+      function openDrawer() { sidebar.classList.add('open'); backdrop.classList.add('open'); }
+      function closeDrawer() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+      function openSheet() { settingsSheet.classList.add('open'); sheetBackdrop.classList.add('open'); }
+      function closeSheet() { settingsSheet.classList.remove('open'); sheetBackdrop.classList.remove('open'); }
+      openTocBtn.addEventListener('click', openDrawer);
+      document.getElementById('dockTocBtn').addEventListener('click', openDrawer);
+      closeTocBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('openSettingsBtn').addEventListener('click', openSheet);
+      document.getElementById('dockSettingsBtn').addEventListener('click', openSheet);
+      sheetBackdrop.addEventListener('click', closeSheet);
+
+      // TOC Search
+      tocSearch.addEventListener('input', () => {
+        const q = tocSearch.value.trim().toLowerCase();
+        document.querySelectorAll('.toc-list li').forEach(li => {
+          const t = (li.dataset.title || '').toLowerCase();
+          li.classList.toggle('hidden', q !== '' && !t.includes(q));
+        });
+      });
+
+      // Scrollspy & Mobile Chapter Jump
+      function jumpChapter(delta) {
+        const nextIdx = Math.max(0, Math.min(chapters.length - 1, activeIndex + delta));
+        if (chapters[nextIdx]) chapters[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      dockPrevBtn.addEventListener('click', () => jumpChapter(-1));
+      dockNextBtn.addEventListener('click', () => jumpChapter(1));
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        const pctText = Math.round(pct) + '%';
+        progressBar.style.width = pct.toFixed(1) + '%';
+        readPct.textContent = pctText;
+        if (mobilePctBadge) mobilePctBadge.textContent = pctText;
+        backTopBtn.classList.toggle('show', scrollTop > 480);
+
+        activeIndex = 0;
+        for (let idx = 0; idx < chapters.length; idx++) {
+          if (chapters[idx].getBoundingClientRect().top <= 135) activeIndex = idx;
+          else break;
+        }
+        dockPrevBtn.disabled = activeIndex <= 0;
+        dockNextBtn.disabled = activeIndex >= chapters.length - 1;
+
+        const activeEl = chapters[activeIndex];
+        if (activeEl) {
+          const activeId = activeEl.id;
+          tocLinks.forEach((link, id) => link.classList.toggle('active', id === activeId));
+          if (scrollTop > 350 && activeId !== lastSavedId) {
+            lastSavedId = activeId;
+            try { localStorage.setItem('island_last_chapter', activeId); } catch (e) {}
+          }
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        const cur = LANG_MAP[currentLang];
+        if (cur) langCurrentLabel.textContent = window.innerWidth <= 980 ? cur.short : cur.label;
+      });
+      backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Boot with auto-detected browser language!
+      switchLanguage(detectInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>
