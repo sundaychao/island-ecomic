@@ -948,18 +948,10 @@
         coverImg.alt = meta.title;
         coverImg.dataset.caption = meta.coverCaption;
 
-        let imgCount = 1;
-        let diagCount = 0;
-        data.chapters.forEach(ch => ch.blocks.forEach(b => {
-          if (b.type === 'img') imgCount++;
-          if (b.type === 'diagram') diagCount++;
-        }));
-
         const stat1 = ui.statChapters.replace('{n}', '<strong>' + data.chapters.length + '</strong>').replace('{n}', data.chapters.length);
         const stat2 = ui.statReadTime.replace('{m}', '<strong>' + ui.readMins + '</strong>');
-        const stat3 = ui.statMedia.replace('{img}', '<strong>' + imgCount + '</strong>').replace('{diag}', '<strong>' + diagCount + '</strong>');
         document.getElementById('heroStats').innerHTML =
-          `<span>${stat1}</span><span>${stat2}</span><span>${stat3}</span>`;
+          `<span>${stat1}</span><span>${stat2}</span>`;
 
         // Sidebar TOC
         document.getElementById('tocHeaderTitle').textContent = ui.tocTitle + ' · ' + data.chapters.length + (ui.tocCountSuffix ? ' ' + ui.tocCountSuffix : '');
