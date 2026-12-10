@@ -312,6 +312,11 @@
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted);
     }
+    .site-footer a, .hero-read-link a {
+      color: var(--accent); text-decoration: none;
+    }
+    .site-footer a:hover, .hero-read-link a:hover { text-decoration: underline; }
+    .hero-read-link { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 
     /* Lightbox */
     .lightbox {
@@ -506,6 +511,7 @@
         <h1 id="heroTitle"></h1>
         <p class="hero-subtitle" id="heroSubtitle"></p>
         <div class="hero-stats" id="heroStats"></div>
+        <p class="hero-read-link"><a href="/read/">或阅读纯文字版全文（37 节，逐节分页）→</a></p>
         <div class="hero-actions">
           <a class="hero-btn hero-btn-main" id="startBtn" href="#sec-1"></a>
           <a class="hero-btn resume-btn" id="resumeBtn" href="#sec-1"></a>
@@ -541,6 +547,7 @@
       <footer class="site-footer">
         <span id="footerLeft"></span>
         <span id="footerRight"></span>
+        <a href="/read/">文字版全文目录</a>
       </footer>
     </main>
   </div>
